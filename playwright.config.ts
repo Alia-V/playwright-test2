@@ -29,8 +29,10 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: env.baseUrl,
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    //See https://playwright.dev/docs/trace-viewer */
+    trace: 'retain-on-failure', //сохраняется при любом падении, и локально, и в CI
+    video: 'retain-on-failure',
     //headless: false, //фоновый режим, если false - то видим браузер
   },
 
