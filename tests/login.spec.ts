@@ -1,6 +1,8 @@
 import { test, expect } from '../fixtures';
 import { users } from '../data/users';
 
+test.use({ storageState: { cookies: [], origins: [] } });
+
 test.beforeEach(async ({ loginPage }) => {
   await loginPage.open();
 });
