@@ -1,13 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 import { env } from './config/env';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+if (!process.env.TEST_WORKER_INDEX) {
+  console.log(`Environment: ${env.name} (${env.baseUrl})`);
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -23,8 +19,15 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: 2,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['list'], ['html', { open: process.env.CI ? 'never' : 'always' }]],
+  reporter: [
+    ['list'],
+    [
+      'html',
+      { open: process.env.CI ? 'never' : 'always', title: `Tests: ${env.name} (${env.baseUrl})` },
+    ],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  metadata: { environment: env.name, baseUrl: env.baseUrl },
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: env.baseUrl,
