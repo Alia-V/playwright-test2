@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { test, type Locator, type Page } from '@playwright/test';
 
 export class SecurePage {
   readonly page: Page;
@@ -14,7 +14,9 @@ export class SecurePage {
   }
 
   async open() {
-    await this.page.goto('/secure');
+    await test.step('Open secure page', async () => {
+      await this.page.goto('/secure');
+    });
   }
 
   loggedInAs(name: string): Locator {
@@ -22,6 +24,8 @@ export class SecurePage {
   }
 
   async logout() {
-    await this.logoutButton.click();
+    await test.step('Log out', async () => {
+      await this.logoutButton.click();
+    });
   }
 }

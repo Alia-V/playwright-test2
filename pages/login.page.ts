@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { test, type Locator, type Page } from '@playwright/test';
 
 export class LoginPage {
   readonly page: Page;
@@ -16,12 +16,20 @@ export class LoginPage {
   }
 
   async open() {
-    await this.page.goto('/login');
+    await test.step('Open login page', async () => {
+      await this.page.goto('/login');
+    });
   }
 
   async login(name: string, password: string) {
-    await this.usernameInput.fill(name);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await test.step(
+      `Log in as "${name}"`,
+      async () => {
+        await this.usernameInput.fill(name);
+        await this.passwordInput.fill(password);
+        await this.loginButton.click();
+      },
+      { box: true },
+    );
   }
 }
